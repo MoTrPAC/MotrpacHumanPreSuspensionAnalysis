@@ -34,6 +34,25 @@ test_that("run_ORA p-values are in valid range", {
   expect_true(all(res$adj_p_value >= 0 & res$adj_p_value <= 1))
 })
 
+test_that("run_ORA does not test sets with no feature in the input", {
+  skip_if_not_installed("TMSig")
+
+  bg <- MOLECULAR_SIGNATURES
+  bg[c("PSP", "REFMET")] <- NULL
+  bg <- unique(unlist(bg))
+
+  input <- MOLECULAR_SIGNATURES$MITOCARTA[["MITOCARTA_OXPHOS"]]
+
+  res <- run_ORA(input = input, background = bg, database = "REACTOME")
+  expect_true(all(res$set_size_in_input >= 1L))
+  # Sets that are not significant are still returned
+  expect_true(any(res$adj_p_value > 0.05))
+  expected <- ave(res$p_value, as.character(res$collection), FUN = function(p) {
+    return(p.adjust(p, method = "BH"))
+  })
+  expect_equal(res$adj_p_value, expected)
+})
+
 test_that("run_ORA errors on non-character input", {
   skip_if_not_installed("TMSig")
   expect_error(

@@ -31,6 +31,8 @@ jobs:
         run: |
           install.packages(c("BiocManager", "remotes", "pkgdown"), repos = "https://cloud.r-project.org")
           options(repos = BiocManager::repositories())
+          # BH is pinned because cytolib (via cmapR) does not compile against BH 1.93.
+          remotes::install_version("BH", version = "1.90.0-1", upgrade = "never", repos = "https://cloud.r-project.org")
           BiocManager::install(c("ComplexHeatmap", "Biobase", "Mfuzz", "TMSig", "variancePartition"), ask = FALSE, update = FALSE)
           remotes::install_github("MoTrPAC/MotrpacBicQC@v2.0.0", upgrade = "never")
           remotes::install_deps(dependencies = TRUE, upgrade = "never")

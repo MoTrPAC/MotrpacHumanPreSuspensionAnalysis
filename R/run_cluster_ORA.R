@@ -52,6 +52,11 @@
 #'     cluster.}
 #'   }
 #'
+#' @details To align with g:Profiler, sets with no feature in a cluster are not
+#'   tested in that cluster, so they do not count toward the BH adjustment.
+#'   Every set with at least one feature in the cluster is returned, whether or
+#'   not it is significant.
+#'
 #' @seealso \code{\link[MotrpacHumanPreSuspensionAnalysis]{FCM_CLUSTERS}},
 #'   \code{\link{run_cmeans}}, \code{\link{run_cluster_cameraPR}},
 #'   \code{\link[MotrpacHumanPreSuspensionAnalysis]{MOLECULAR_SIGNATURES}},
@@ -210,11 +215,13 @@ run_cluster_ORA <- function(FCM,
     cluster_i_elements <- unlist(cluster_i)
     size_cluster_i <- length(cluster_i_elements)
 
-    # Restrict index to cluster elements. Keep empty sets
+    # Restrict index to cluster elements. Align with g:Profiler: sets with no feature in the
+    # cluster are not tested, so they do not count toward the BH adjustment.
     index_ci <- .fast_list_intersect(x = index, y = cluster_i_elements)
+    index_ci <- index_ci[lengths(index_ci) > 0]
     set_sizes_ci <- lengths(index_ci)
 
-    dt_i <- data.table(set = names(set_sizes_ci),
+    dt_i <- data.table(set = as.character(names(set_sizes_ci)),
                        set_size_in_cluster = set_sizes_ci,
                        stringsAsFactors = FALSE)
 

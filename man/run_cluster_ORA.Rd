@@ -105,6 +105,12 @@ cluster.}
 Over-representation analysis (ORA) applied to results of fuzzy
 c-means (FCM) clustering.
 }
+\details{
+To align with g:Profiler, sets with no feature in a cluster are not
+tested in that cluster, so they do not count toward the BH adjustment.
+Every set with at least one feature in the cluster is returned, whether or
+not it is significant.
+}
 \examples{
 \dontrun{
   # Run ORA with all available molecular signatures

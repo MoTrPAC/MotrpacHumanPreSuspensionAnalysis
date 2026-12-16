@@ -58,7 +58,7 @@ access requests to the MoTrPAC consortium.
 ### Versioning note
 
 The package version names the data collection it is built on. In a
-version such as 2.0.8, the first two digits are the MoTrPAC data
+version such as 2.0.9, the first two digits are the MoTrPAC data
 collection (2.0 is c2.0) and the last digit counts package updates made
 on top of that collection. A new data collection starts a new version
 series.
