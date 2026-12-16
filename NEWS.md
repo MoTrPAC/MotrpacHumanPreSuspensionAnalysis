@@ -1,10 +1,10 @@
-# MotrpacHumanPreSuspensionAnalysis 2.0.8
+# MotrpacHumanPreSuspensionAnalysis 2.0.9
 
 ## Changes
 
-- `plot_enrich_heatmap()` gains `return_drawing`: with `TRUE` it returns `draw`, `width`,
-  `height` and `n_sets` instead of writing a PDF, and `filename` is optional. It also names
-  any `set_ids` it drops.
+- `run_cluster_ORA()` no longer tests sets with no feature in the cluster, matching
+  `run_ORA()` and g:Profiler. `FCM_ORA` is rebuilt: 252,227 rows where it had 434,337, with
+  raw p-values unchanged and adjusted p-values equal or smaller.
 
 - `plot_single_feature()` gains `qc_data`: pass `MotrpacHumanPreSuspensionData::load_qc()`
   output to compute summary statistics for features the shipped `*_SUM_STATS` omit, such as
@@ -14,9 +14,18 @@
 - `plot_single_feature(epigen = TRUE)` downloads only the epigenomic DA files for the
   requested tissues and omes, instead of all five.
 
-- `run_cluster_ORA()` no longer tests sets with no feature in the cluster, matching
-  `run_ORA()` and g:Profiler. `FCM_ORA` is rebuilt: 252,227 rows where it had 434,337, with
-  raw p-values unchanged and adjusted p-values equal or smaller.
+## Internals
+
+- The GitHub Actions workflows pin `BH` to 1.90.0-1: `cytolib`, a dependency of `cmapR`,
+  does not compile against `BH` 1.93.
+
+# MotrpacHumanPreSuspensionAnalysis 2.0.8
+
+## Changes
+
+- `plot_enrich_heatmap()` gains `return_drawing`: with `TRUE` it returns `draw`, `width`,
+  `height` and `n_sets` instead of writing a PDF, and `filename` is optional. It also names
+  any `set_ids` it drops.
 
 ## Dependencies
 

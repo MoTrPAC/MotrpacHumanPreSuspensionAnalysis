@@ -32,9 +32,10 @@ jobs:
       # Resolves Imports, Suggests and the Remotes entry for MotrpacBicQC,
       # including the Bioconductor packages (ComplexHeatmap, TMSig,
       # variancePartition) for the R release in use.
+      # BH is pinned because cytolib (via cmapR) does not compile against BH 1.93.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck, cran::BH@1.90.0-1
           needs: check
 
       # Mfuzz loads Tk, which warns at install time without a display.
