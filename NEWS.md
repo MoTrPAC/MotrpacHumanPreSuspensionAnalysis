@@ -14,6 +14,10 @@
 - `plot_single_feature(epigen = TRUE)` downloads only the epigenomic DA files for the
   requested tissues and omes, instead of all five.
 
+- `run_cluster_ORA()` no longer tests sets with no feature in the cluster, matching
+  `run_ORA()` and g:Profiler. `FCM_ORA` is rebuilt: 252,227 rows where it had 434,337, with
+  raw p-values unchanged and adjusted p-values equal or smaller.
+
 ## Dependencies
 
 - MotrpacBicQC is required at `>= 2.0.0`, the `v2.0.0` release tag (2026-09-23), and

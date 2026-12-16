@@ -40,11 +40,15 @@
 #'     \item{\code{input_size}}{integer; the size of the \code{input} vector.}
 #'     \item{\code{background_size}}{integer; the size of the \code{background}
 #'     vector.}
-#'     \item{\code{p_value}}{numeric; the two-sided p-value.}
+#'     \item{\code{p_value}}{numeric; the upper-tail p-value.}
 #'     \item{\code{adj_p_value}}{numeric; the BH-adjusted p-value. P-values
-#'     are adjusted within each combination of tissue, assay, contrast, and
-#'     collection.}
+#'     are adjusted within each collection.}
 #'   }
+#'
+#' @details To align with g:Profiler, sets with no feature in \code{input} are
+#'   not tested, so they do not count toward the BH adjustment. Every set with
+#'   at least one feature in \code{input} is returned, whether or not it is
+#'   significant.
 #'
 #' @seealso \code{\link{run_cluster_ORA}}, \code{\link{run_cameraPR}}
 #'
@@ -141,8 +145,9 @@ run_ORA <- function(input,
 
   # Restrict sets to input vector of features.
   index_filt <- .fast_list_intersect(x = index, y = input)
-  # New chnge as of Oct 8th 2025: empty sets are NOT kept.
-  #so we dont test any pathways without a matching value.
+  # Align with g:Profiler: sets with no feature in `input` are not tested, so
+  # they do not count toward the BH adjustment. Every set with at least one
+  # feature in `input` is returned, whether or not it is significant.
   index_filt = index_filt[lengths(index_filt) > 0]
 
 

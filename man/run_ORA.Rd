@@ -74,14 +74,19 @@ set that were present in the \code{input} vector.}
 \item{\code{input_size}}{integer; the size of the \code{input} vector.}
 \item{\code{background_size}}{integer; the size of the \code{background}
 vector.}
-\item{\code{p_value}}{numeric; the two-sided p-value.}
+\item{\code{p_value}}{numeric; the upper-tail p-value.}
 \item{\code{adj_p_value}}{numeric; the BH-adjusted p-value. P-values
-are adjusted within each combination of tissue, assay, contrast, and
-collection.}
+are adjusted within each collection.}
 }
 }
 \description{
 Fast over-representation analysis.
+}
+\details{
+To align with g:Profiler, sets with no feature in \code{input} are
+not tested, so they do not count toward the BH adjustment. Every set with
+at least one feature in \code{input} is returned, whether or not it is
+significant.
 }
 \examples{
 # Use genes from all gene sets as the background
